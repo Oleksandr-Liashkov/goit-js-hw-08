@@ -63,3 +63,45 @@ const images = [
     description: "Lighthouse Coast Sea",
   },
 ];
+const gallery = document.querySelector(".gallery");
+
+const markup = images
+  .map((image) => {
+    return `<li class="gallery-item">
+  <a class="gallery-link" href="${image.original}">
+    <img
+      class="gallery-image"
+      src="${image.preview}"
+      data-source="${image.original}"
+      alt="${image.description}"
+    />
+  </a>
+</li>
+`;
+  })
+  .join("");
+
+gallery.insertAdjacentHTML("afterbegin", markup);
+
+const link = document.querySelector(".gallery-link");
+
+link.addEventListener("click", handleLinkClick);
+
+function handleLinkClick(event) {
+  event.preventDefault();
+}
+
+gallery.addEventListener("click", handleGalleryClick);
+
+function handleGalleryClick(event) {
+  event.preventDefault();
+  const img = event.target.closest("img");
+  if (!img) return;
+  const largeImg = img.dataset.source;
+
+  const instance = basicLightbox.create(`
+    <img src="${largeImg}" width="1112" height="640">
+`);
+
+  instance.show();
+}
