@@ -83,20 +83,15 @@ const markup = images
 
 gallery.insertAdjacentHTML("afterbegin", markup);
 
-const link = document.querySelector(".gallery-link");
-
-link.addEventListener("click", handleLinkClick);
-
-function handleLinkClick(event) {
-  event.preventDefault();
-}
-
 gallery.addEventListener("click", handleGalleryClick);
 
 function handleGalleryClick(event) {
   event.preventDefault();
-  const img = event.target.closest("img");
-  if (!img) return;
+  const img = event.target;
+
+  if (!img.classList.contains("gallery-image")) {
+    return;
+  }
   const largeImg = img.dataset.source;
 
   const instance = basicLightbox.create(`
